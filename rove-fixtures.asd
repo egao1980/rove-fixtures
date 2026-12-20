@@ -19,6 +19,7 @@
   :serial t
   :components ((:file "defs")
                (:file "core-test")
+               (:file "levels-test")
                (:file "each-test")
                (:file "suite-test")
                (:file "replace-test")
