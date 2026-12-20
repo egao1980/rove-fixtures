@@ -1,5 +1,5 @@
 (defsystem "rove-fixtures"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "Named, reusable test fixtures for Rove, built on its around hooks"
   :author "Nikolai Matiushev"
   :license "MIT"
