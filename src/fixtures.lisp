@@ -88,7 +88,9 @@ docstring only when more forms follow it."
 (defun split-forms (name forms)
   "FORMS hold exactly one YIELD. Return one form that runs the setup part and returns
 (values VALUE TEARDOWN): TEARDOWN is a closure running every form after the YIELD,
-level by level, each in its own lexical scope."
+level by level, each in its own lexical scope. Each outer level runs in the
+UNWIND-PROTECT cleanup of the level inside it, so an error in one level still runs
+the outer ones."
   (let ((position (position-if #'plusp forms :key #'count-yields)))
     (unless position
       (misplaced-yield name forms))
@@ -106,7 +108,9 @@ level by level, each in its own lexical scope."
                 ((null after) (split-form name form))
                 (t (let ((value (gensym "VALUE")) (teardown (gensym "TEARDOWN")))
                      `(multiple-value-bind (,value ,teardown) ,(split-form name form)
-                        (values ,value (lambda () (funcall ,teardown) ,@after))))))))))
+                        (values ,value (lambda ()
+                                         (unwind-protect (funcall ,teardown)
+                                           ,@after)))))))))))
 
 (defun split-form (name form)
   "FORM holds the YIELD but is not the YIELD itself."
@@ -236,6 +240,8 @@ Returns BODY's values."
   (let ((temps (loop repeat (length bindings) collect (gensym "VALUE"))))
     `(call-with-fixture-values ',(mapcar #'second bindings) nil
                                (lambda (,@temps)
+                                 ;; ECL warns on a temp whose VAR the body ignores.
+                                 (declare (ignorable ,@temps))
                                  (let* ,(mapcar (lambda (binding temp) (list (first binding) temp))
                                                 bindings temps)
                                    ,@body)))))

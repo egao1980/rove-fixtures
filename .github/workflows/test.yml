@@ -10,3 +10,16 @@ on:
 jobs:
   test:
     uses: egao1980/cl-repository/.github/workflows/test-system.yml@main
+
+  test-impl:
+    strategy:
+      fail-fast: false
+      matrix:
+        # abcl-bin: waits on egao1980/cl-repository#477 (rove 0.14.0 install on ABCL).
+        lisp: [ecl, ccl-bin]
+    uses: egao1980/cl-repository/.github/workflows/test-system-impl.yml@main
+    permissions:
+      contents: read
+      packages: read
+    with:
+      lisp: ${{ matrix.lisp }}
