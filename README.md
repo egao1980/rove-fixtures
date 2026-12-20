@@ -15,7 +15,7 @@ All symbols below are exported from `rove-fixtures`.
 
 ### `deffixture name (dependency*) [docstring] form*`
 
-Defines or replaces the fixture NAME and returns NAME. The body calls `(yield [value])` exactly once: as a top-level form of the body, or nested only in `let`, `let*`, `progn` or `locally`. Forms before `yield` are setup, forms after it are teardown. Teardown runs on any exit (error, `throw`, `return-from`) and sees the setup's lexical bindings.
+Defines or replaces the fixture NAME and returns NAME. The body calls `(yield [value])` exactly once: as a top-level form of the body, or nested only in `let`, `let*`, `progn` or `locally`. Forms before `yield` are setup, forms after it are teardown. Teardown runs on any exit (error, `throw`, `return-from`) and sees the setup's lexical bindings. A `yield` nested in a `let` splits teardown into levels (forms after `yield` inside the `let`, then forms after the `let`); they run inner to outer, and an error in one level still runs the outer ones before it propagates.
 
 Each dependency is a fixture name. The variable of the same name holds that fixture's value in setup and teardown.
 
