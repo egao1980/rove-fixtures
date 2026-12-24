@@ -1,9 +1,9 @@
 (defsystem "rove-fixtures"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "Named, reusable test fixtures for Rove, built on its around hooks"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ("rove")
+  :depends-on ((:version "rove" "0.14.0"))
   :pathname "src"
   :serial t
   :components ((:file "package")
@@ -14,7 +14,7 @@
 ;;; Package order matters: rove runs the packages in file order, and
 ;;; after-test.lisp checks what the hooks of the earlier packages did.
 (defsystem "rove-fixtures/tests"
-  :depends-on ("rove-fixtures" "rove")
+  :depends-on ("rove-fixtures" (:version "rove" "0.14.0"))
   :pathname "tests"
   :serial t
   :components ((:file "defs")
