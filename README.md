@@ -1,6 +1,6 @@
 # rove-fixtures
 
-Named, reusable test fixtures for [Rove](https://github.com/fukamachi/rove), built only on Rove's exported around hooks (`rove:each-around`, `rove:suite-around`, `rove:system-around`). Works with plain upstream Rove. Depends on `rove` only; portable Common Lisp.
+Named, reusable test fixtures for [Rove](https://github.com/fukamachi/rove), built only on Rove's exported around hooks (`rove:each-around`, `rove:suite-around`, `rove:system-around`). Depends on `rove` only, version 0.14.0 or later (the first with `each-around`); portable Common Lisp. An older Rove is refused at load with ASDF's `missing-dependency-of-version`. Upstream Rove has the hooks, but its `rove.asd` still says 0.10.0, so ASDF refuses a source checkout of it too.
 
 Tracking issue: [cl-stack#1000](https://github.com/egao1980/cl-stack/issues/1000).
 
